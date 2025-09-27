@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Hậu Sản Toàn Diện</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-color: #e0f2fe;
+            background-image:
+                radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 70% 94%, hsla(204, 98%, 76%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 10% 29%, hsla(256, 96%, 68%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 97% 96%, hsla(38, 97%, 70%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 33% 50%, hsla(222, 97%, 71%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 79% 53%, hsla(343, 96%, 73%, 0.1) 0px, transparent 50%);
+        }
+        .content-card {
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e2e8f0;
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #38bdf8;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .accordion-button.active + .accordion-content {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .accordion-button.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #93c5fd;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 2px solid #bfdbfe;
+        }
+        #scrollToTopBtn {
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        /* Markdown-like styling */
+        .prose strong { color: #0f172a; }
+        .prose ul { padding-left: 1.25rem; }
+        .prose li { margin-bottom: 0.5rem; }
+        
+        /* Watermark Styling */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 6rem;
+            font-weight: 700;
+            color: rgba(12, 74, 110, 0.07);
+            z-index: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            opacity: 0.8;
+        }
+        @media (max-width: 768px) {
+            .watermark {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Watermark -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header -->
+    <header class="hero-bg text-center py-20 px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-sky-800 tracking-tight">Cẩm Nang Hậu Sản Toàn Diện</h1>
+        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Kiến thức y khoa chi tiết và cập nhật về giai đoạn hậu sản 42 ngày kỳ diệu.</p>
+    </header>
+
+    <div class="container mx-auto px-4 py-12">
+        <div class="lg:flex lg:space-x-8">
+
+            <!-- Side Navigation -->
+            <aside class="hidden lg:block lg:w-1/4 sticky top-8 self-start">
+                <nav class="bg-white p-4 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-lg text-sky-700 mb-3">Mục lục</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#dai-cuong" class="block text-slate-600 hover:text-sky-600 font-medium transition-colors">I. Đại Cương</a></li>
+                        <li><a href="#thay-doi-sinh-ly" class="block text-slate-600 hover:text-sky-600 font-medium transition-colors">II. Thay Đổi Sinh Lý</a></li>
+                        <li><a href="#hien-tuong-lam-sang" class="block text-slate-600 hover:text-sky-600 font-medium transition-colors">III. Hiện Tượng Lâm Sàng</a></li>
+                        <li><a href="#cham-soc" class="block text-slate-600 hover:text-sky-600 font-medium transition-colors">IV. Chăm Sóc Hậu Sản</a></li>
+                        <li><a href="#bien-chung" class="block text-slate-600 hover:text-sky-600 font-medium transition-colors">V. Biến Chứng Thường Gặp</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="lg:w-3/4 space-y-12">
+
+                <!-- Section I: Đại Cương -->
+                <section id="dai-cuong" class="scroll-reveal">
+                    <div class="content-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-6 flex items-center space-x-4 bg-sky-50 border-b border-sky-200">
+                            <div class="bg-sky-100 p-3 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sky-600"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-sky-800">I. Đại Cương</h2>
+                        </div>
+                        <div class="p-6 space-y-4 text-slate-700 prose">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Định nghĩa</h4>
+                                <p>Hậu sản là thời kỳ các cơ quan của người phụ nữ sau sinh, đặc biệt là cơ quan sinh dục, dần dần trở lại trạng thái bình thường về giải phẫu và sinh lý. Quá trình này không bao gồm tuyến vú, vốn sẽ tiếp tục phát triển để thực hiện chức năng tiết sữa.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Thời gian</h4>
+                                <p>Thời gian hậu sản được xác định là <strong>6 tuần (42 ngày)</strong>, tính từ ngay sau khi quá trình sinh kết thúc (sau khi sổ rau).</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Mục tiêu chăm sóc</h4>
+                                <p>Đây là giai đoạn quan trọng nhằm chẩn đoán sớm và điều trị dự phòng các biến chứng nguy hiểm như chảy máu, nhiễm trùng. Nhân viên y tế cần giải thích, hướng dẫn sản phụ về các hiện tượng sinh lý bình thường, cách tự chăm sóc, nuôi con bằng sữa mẹ, và lựa chọn biện pháp tránh thai phù hợp.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section II: Thay Đổi Sinh Lý -->
+                <section id="thay-doi-sinh-ly" class="scroll-reveal">
+                    <div class="content-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-6 flex items-center space-x-4 bg-teal-50 border-b border-teal-200">
+                           <div class="bg-teal-100 p-3 rounded-full">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-600"><path d="M4.5 10.5c-2.5 0-2.5 5.5 0 5.5s2.5-5.5 0-5.5z"></path><path d="M19.5 10.5c-2.5 0-2.5 5.5 0 5.5s2.5-5.5 0-5.5z"></path><path d="M12 11.5c-2 0-2 4.5 0 4.5s2-4.5 0-4.5z"></path><path d="M18 18.5c-4 0-4-8 0-8s4 8 0 8z"></path><path d="M6 18.5c-4 0-4-8 0-8s4 8 0 8z"></path><path d="M12 21c-4 0-4-6 0-6s4 6 0 6z"></path></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-teal-800">II. Thay Đổi Giải Phẫu & Sinh Lý</h2>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Accordion Item: Tử cung -->
+                            <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Tử cung (Uterus)</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>Trọng lượng:</strong> Giảm ngoạn mục từ ~1000-1500g sau sinh xuống còn <strong>50-60g</strong> vào cuối thời kỳ hậu sản.</li>
+                                        <li><strong>Co cứng (Contraction):</strong> Ngay sau sổ rau, tử cung co cứng tạo thành "cầu an toàn" trong 2-3 giờ. Đây là cơ chế <strong>tắc mạch sinh lý</strong>, các sợi cơ đan siết chặt các mạch máu để cầm máu tại vị trí rau bám.</li>
+                                        <li><strong>Co bóp (Afterpains):</strong> Các cơn co tử cung để tống sản dịch ra ngoài, thường gây đau nhẹ. Cảm nhận rõ hơn ở người con rạ do trương lực cơ tử cung giảm, và được kích thích mạnh hơn khi cho con bú (do oxytocin).</li>
+                                        <li><strong>Co hồi (Involution):</strong> Là quá trình tử cung thu nhỏ lại.
+                                            <div class="mt-2 pl-4 border-l-2 border-teal-200">
+                                                <p><strong>Chiều cao đáy TC:</strong> Ngay sau sinh ~13cm trên khớp vệ.</p>
+                                                <p><strong>Tốc độ:</strong> Giảm ~<strong>1 cm/ngày</strong>.</p>
+                                                <p><strong>Thời gian:</strong> Không còn sờ thấy trên khớp vệ sau <strong>12-13 ngày</strong>.</p>
+                                                <p class="text-sm text-teal-600"><strong>Yếu tố ảnh hưởng:</strong> Nhanh hơn ở người con so, cho con bú, đẻ thường. Chậm hơn khi nhiễm khuẩn, tử cung quá căng (đa thai, đa ối), sót rau, bí tiểu.</p>
+                                            </div>
+                                        </li>
+                                         <li><strong>Cổ tử cung:</strong> Lỗ trong đóng sau 5-8 ngày, lỗ ngoài đóng muộn hơn (~12 ngày) và có thể còn hé mở (hình khe ngang) ở người con rạ.</li>
+                                         <li><strong>Nội mạc tử cung:</strong> Tái tạo từ lớp đáy của các tuyến còn sót lại. Phục hồi hoàn toàn sau 3-6 tuần để chuẩn bị cho chu kỳ kinh nguyệt mới.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Accordion Item: Vú & Nội tiết -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Vú & Nội tiết (Breasts & Hormones)</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>Sự xuống sữa:</strong> Thường xảy ra vào ngày thứ 2-3 (con rạ) hoặc 3-4 (con so) sau sinh. Biểu hiện vú căng tức, nóng, có thể sốt nhẹ.</li>
+                                        <li><strong>Sữa non (Colostrum):</strong> Là sữa tiết ra trong vài ngày đầu, màu vàng nhạt, giàu kháng thể (đặc biệt là IgA), protein và vitamin, rất quan trọng cho hệ miễn dịch và tiêu hóa của trẻ.</li>
+                                        <li><strong>Cơ chế sản xuất sữa:</strong> Sự sụt giảm đột ngột của <strong>Estrogen & Progesterone</strong> sau khi sổ rau -> Gỡ bỏ ức chế -> <strong>Prolactin</strong> (từ thùy trước tuyến yên) được giải phóng và kích thích các tế bào nang tuyến vú sản xuất sữa.</li>
+                                        <li><strong>Cơ chế xuống sữa (Phản xạ tống sữa):</strong> Trẻ bú -> Kích thích thần kinh ở núm vú -> Thùy sau tuyến yên giải phóng <strong>Oxytocin</strong> -> Oxytocin gây co các tế bào cơ biểu mô quanh nang sữa, đẩy sữa ra ngoài.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item: Âm hộ, Âm đạo, Tầng sinh môn -->
+                            <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Âm hộ, Âm đạo, Tầng sinh môn</span>
+                                     <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                     <ul>
+                                         <li>Các cấu trúc bị giãn rộng sẽ co hồi dần và trở lại gần như bình thường sau khoảng 15 ngày.</li>
+                                         <li>Màng trinh rách và chỉ còn lại di tích.</li>
+                                         <li>Trương lực cơ tầng sinh môn phục hồi dần, phụ thuộc vào cuộc sinh, tổn thương và việc tập luyện (bài tập Kegel).</li>
+                                     </ul>
+                                </div>
+                            </div>
+                            
+                             <!-- Accordion Item: Toàn thân & Các hệ cơ quan khác -->
+                             <div>
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Toàn thân & Các hệ cơ quan khác</span>
+                                     <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                     <ul>
+                                         <li><strong>Huyết học:</strong> Tình trạng tăng đông máu kéo dài trong vài tuần. Có hiện tượng <strong>tăng bạch cầu sinh lý</strong> (có thể lên đến 25.000-30.000/mm³) mà không phải do nhiễm trùng.</li>
+                                         <li><strong>Cân nặng:</strong> Giảm 3-5 kg ngay sau sinh, và tiếp tục giảm do bài tiết nước tiểu, mồ hôi, sản dịch.</li>
+                                         <li><strong>Mạch:</strong> Thường chậm lại trong vài ngày đầu.</li>
+                                         <li><strong>Hệ tiết niệu:</strong> Bàng quang giảm trương lực, tăng dung tích, có thể gây bí tiểu cơ năng.</li>
+                                     </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section III: Hiện Tượng Lâm Sàng -->
+                <section id="hien-tuong-lam-sang" class="scroll-reveal">
+                    <div class="content-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-6 flex items-center space-x-4 bg-indigo-50 border-b border-indigo-200">
+                            <div class="bg-indigo-100 p-3 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-indigo-800">III. Hiện Tượng Lâm Sàng</h2>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-slate-800 text-lg mb-3">Sản dịch (Lochia)</h4>
+                                <p class="mb-4">Là chất dịch chảy từ đường sinh dục, có mùi tanh nồng, pH kiềm. Nếu có mùi hôi là dấu hiệu cảnh báo nhiễm khuẩn.</p>
+                                <div class="relative timeline pl-6">
+                                    <div class="timeline-item pb-6">
+                                        <h5 class="font-semibold text-blue-700">Ngày 1-3: Lochia Rubra</h5>
+                                        <p class="text-sm text-slate-600">Màu đỏ tươi hoặc đỏ sẫm, chủ yếu là máu, cục máu nhỏ và mảnh vụn màng rụng.</p>
+                                    </div>
+                                    <div class="timeline-item pb-6">
+                                        <h5 class="font-semibold text-pink-700">Ngày 4-8: Lochia Serosa</h5>
+                                        <p class="text-sm text-slate-600">Màu hồng nhạt hoặc nâu, lờ lờ máu cá. Gồm huyết thanh, bạch cầu và ít máu cũ.</p>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <h5 class="font-semibold text-gray-700">Ngày 8-12 trở đi: Lochia Alba</h5>
+                                        <p class="text-sm text-slate-600">Màu trắng hoặc vàng nhạt. Gồm bạch cầu, tế bào biểu mô, chất nhầy. Thường hết sau 2-6 tuần.</p>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="pt-4 border-t">
+                                <h4 class="font-semibold text-slate-800 text-lg mb-2">Các hiện tượng khác</h4>
+                                <ul class="list-disc list-inside space-y-2 text-slate-700">
+                                    <li><strong>Cơn rét run sinh lý:</strong> Xảy ra ngay sau sinh do mất nhiệt và thay đổi nội tiết. Quan trọng: <strong>mạch, huyết áp, nhiệt độ vẫn bình thường</strong>.</li>
+                                    <li><strong>Cương vú sinh lý (xuống sữa):</strong> Hai vú căng tức, nóng, đau, có thể sốt nhẹ (<38°C) vào ngày 2-4 sau sinh.</li>
+                                    <li><strong>Kinh non:</strong> Một lượng nhỏ máu đỏ tươi có thể xuất hiện vào khoảng tuần thứ 3, do niêm mạc tử cung bong ra trong quá trình phục hồi.</li>
+                                    <li><strong>Trở lại kinh nguyệt:</strong>
+                                        <ul>
+                                            <li>- <strong>Không cho con bú:</strong> Thường sau <strong>5-8 tuần</strong>.</li>
+                                            <li>- <strong>Cho con bú hoàn toàn:</strong> Có thể vô kinh trong suốt 6 tháng đầu hoặc lâu hơn.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section IV: Chăm Sóc Hậu Sản -->
+                <section id="cham-soc" class="scroll-reveal">
+                     <div class="content-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-6 flex items-center space-x-4 bg-rose-50 border-b border-rose-200">
+                            <div class="bg-rose-100 p-3 rounded-full">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-rose-600"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-rose-800">IV. Chăm Sóc Hậu Sản</h2>
+                        </div>
+                         <div class="p-6 space-y-4">
+                             <!-- Accordion Item: Theo dõi y tế -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Theo dõi Y tế</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>2 giờ đầu:</strong> Theo dõi sát tại phòng sinh. Đánh giá dấu hiệu sinh tồn, co hồi tử cung (mật độ, chiều cao), và lượng máu chảy qua âm đạo mỗi 15 phút trong giờ đầu, và 30 phút trong giờ thứ hai.</li>
+                                        <li><strong>Những ngày sau:</strong> Theo dõi mạch, nhiệt độ, HA 2 lần/ngày. Đánh giá co hồi tử cung và tính chất, số lượng, mùi của sản dịch hàng ngày.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                             <!-- Accordion Item: Vệ sinh & Chăm sóc -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Vệ sinh & Chăm sóc cụ thể</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>Tầng sinh môn:</strong> Vệ sinh vùng âm hộ 2-3 lần/ngày bằng nước ấm hoặc dung dịch sát khuẩn nhẹ, đặc biệt sau mỗi lần đi vệ sinh. Dùng chai xịt rửa nhẹ nhàng, thấm khô thay vì chà xát. <strong>Tuyệt đối không thụt rửa sâu trong âm đạo.</strong> Chườm lạnh trong 24 giờ đầu để giảm sưng.</li>
+                                        <li><strong>Vú:</strong> Vệ sinh đầu vú bằng nước ấm trước và sau khi cho con bú. Cho trẻ bú sớm và đúng khớp ngậm để tránh nứt núm vú và cương sữa.</li>
+                                        <li><strong>Tắm rửa:</strong> Có thể tắm nhanh bằng vòi sen nước ấm từ ngày thứ 2. Tránh ngâm mình trong bồn để ngăn nhiễm trùng ngược dòng.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                             
+                              <!-- Accordion Item: Dinh dưỡng & Vận động -->
+                             <div>
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Dinh dưỡng, Vận động & Sinh hoạt</span>
+                                     <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                     <ul>
+                                         <li><strong>Dinh dưỡng:</strong> Chế độ ăn giàu dinh dưỡng, calo, protein. Ăn nhiều rau xanh, trái cây để tránh táo bón. Uống đủ nước (2-3 lít/ngày). Bổ sung viên sắt trong ít nhất 1 tháng sau sinh.</li>
+                                         <li><strong>Vận động:</strong> Vận động nhẹ nhàng, đi lại sớm (sau 6-8 giờ) để thúc đẩy tuần hoàn, giảm nguy cơ huyết khối. Tránh lao động nặng trong 2 tháng đầu.</li>
+                                         <li><strong>Giao hợp:</strong> Nên kiêng cho đến khi hết sản dịch và các tổn thương đã lành hoàn toàn (thường là sau 6 tuần).</li>
+                                         <li><strong>Tránh thai:</strong> Cần bắt đầu biện pháp tránh thai đáng tin cậy vì sự rụng trứng có thể xảy ra trước kỳ kinh đầu tiên. Các lựa chọn an toàn khi cho con bú bao gồm:
+                                            <ul>
+                                                <li>- <strong>LAM (Cho con bú vô kinh):</strong> Chỉ hiệu quả khi đáp ứng đủ 3 tiêu chí.</li>
+                                                <li>- <strong>Bao cao su.</strong></li>
+                                                <li>- <strong>Dụng cụ tử cung (IUD):</strong> Có thể đặt sau 6 tuần.</li>
+                                                <li>- <strong>Thuốc chỉ chứa progestin (viên uống, que cấy, thuốc tiêm):</strong> An toàn cho việc tiết sữa, có thể bắt đầu sau 3-6 tuần.</li>
+                                            </ul>
+                                         </li>
+                                     </ul>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </section>
+                
+                <!-- Section V: Biến Chứng Thường Gặp -->
+                <section id="bien-chung" class="scroll-reveal">
+                     <div class="content-card bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="p-6 flex items-center space-x-4 bg-yellow-50 border-b border-yellow-200">
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-600"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-yellow-800">V. Biến Chứng Thường Gặp</h2>
+                        </div>
+                         <div class="p-6 space-y-4">
+                             <!-- Accordion Item: Chảy máu -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Chảy máu hậu sản</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>Nguyên phát (<24 giờ đầu):</strong> Do đờ tử cung, sót rau, chấn thương đường sinh dục.</li>
+                                        <li><strong>Thứ phát (24 giờ - 12 tuần):</strong> Do co hồi tử cung kém (subinvolution), sót nhau, viêm nội mạc tử cung.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                             <!-- Accordion Item: Nhiễm trùng -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Nhiễm trùng hậu sản</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <ul>
+                                        <li><strong>Viêm nội mạc tử cung:</strong> Phổ biến nhất, biểu hiện sốt, đau tử cung, sản dịch hôi.</li>
+                                        <li><strong>Nhiễm trùng vết mổ/vết khâu tầng sinh môn.</strong></li>
+                                        <li><strong>Nhiễm trùng tiết niệu (Viêm bàng quang, viêm bể thận).</strong></li>
+                                        <li><strong>Viêm vú (Mastitis):</strong> Vú sưng nóng đỏ đau hình nêm, sốt cao, triệu chứng giả cúm.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Accordion Item: Huyết khối -->
+                             <div class="border-b border-slate-200 pb-4">
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Thuyên tắc huyết khối</span>
+                                    <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                    <p>Nguy cơ cao do tình trạng tăng đông. Biểu hiện thường gặp là <strong>Huyết khối tĩnh mạch sâu (DVT)</strong> ở chân với triệu chứng sưng, nóng, đỏ, đau một bên.</p>
+                                </div>
+                            </div>
+                             <!-- Accordion Item: Rối loạn tâm thần -->
+                             <div>
+                                <button class="accordion-button w-full flex justify-between items-center text-left text-lg font-semibold text-slate-800">
+                                    <span>Rối loạn tâm thần & các vấn đề khác</span>
+                                     <svg class="accordion-arrow w-5 h-5 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                </button>
+                                <div class="accordion-content prose text-slate-700">
+                                     <ul>
+                                        <li><strong>Buồn sau sinh ("Postpartum Blues"):</strong> Phổ biến, thoáng qua, tự hết trong 2 tuần.</li>
+                                        <li><strong>Trầm cảm sau sinh:</strong> Triệu chứng nặng hơn, kéo dài > 2 tuần, cần can thiệp y tế.</li>
+                                        <li><strong>Loạn thần sau sinh:</strong> Hiếm gặp nhưng là một cấp cứu tâm thần.</li>
+                                        <li><strong>Viêm tuyến giáp sau sinh:</strong> Rối loạn tự miễn, có thể gây cường giáp thoáng qua sau đó là suy giáp.</li>
+                                     </ul>
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="text-center py-8 mt-8 border-t border-slate-200">
+        <p class="text-sm text-slate-500">
+            <strong>Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</strong>
+        </p>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="fixed bottom-5 right-5 bg-sky-500 text-white rounded-full p-3 shadow-lg hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-opacity-50 opacity-0 invisible">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Scroll Reveal Animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Accordion Functionality
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const isActive = button.classList.contains('active');
+                    
+                    // Close all accordions
+                    // accordionButtons.forEach(btn => {
+                    //     btn.classList.remove('active');
+                    //     btn.nextElementSibling.style.maxHeight = null;
+                    // });
+
+                    // Open the clicked one if it was closed
+                    if(!isActive) {
+                        button.classList.toggle('active');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    } else {
+                        button.classList.toggle('active');
+                        content.style.maxHeight = null;
+                    }
+                });
+            });
+
+            // Side Navigation Smooth Scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Scroll to Top Button
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.remove('invisible', 'opacity-0');
+                } else {
+                    scrollToTopBtn.classList.add('invisible', 'opacity-0');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
